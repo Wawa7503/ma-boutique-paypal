@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import GlobalSearch from './components/GlobalSearch';
@@ -108,6 +109,7 @@ export default function App() {
         <Route path="/team" element={<Page onSignOut={handleSignOut}><Team /></Page>} />
         <Route path="/settings" element={<Page onSignOut={handleSignOut}><Settings /></Page>} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   );
 }
